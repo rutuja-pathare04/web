@@ -1,0 +1,64 @@
+CREATE
+(l1:Laptop {name:'Dell Inspiron',company:'DELL',ram:'8GB',price:50000}),
+(l2:Laptop {name:'HP Pavilion',company:'HP',ram:'16GB',price:60000}),
+(l3:Laptop {name:'Dell Vostro',company:'DELL',ram:'8GB',price:45000}),
+(l4:Laptop {name:'Lenovo IdeaPad',company:'Lenovo',ram:'8GB',price:40000}),
+(l5:Laptop {name:'MacBook',company:'Apple',ram:'16GB',price:90000}),
+(c1:Customer {name:'Amit'}),
+(c2:Customer {name:'Ravi'}),
+(c3:Customer {name:'Sneha'}),
+(c4:Customer {name:'Neha'})
+
+CREATE
+(c1)-[:BOUGHT {date:'26/01/2023'}]->(l1),
+(c2)-[:BOUGHT {date:'26/01/2023'}]->(l2),
+(c3)-[:BOUGHT {date:'10/01/2023'}]->(l3),
+(c4)-[:BOUGHT {date:'26/01/2023'}]->(l4),
+(c1)-[:RECOMMENDED]->(l1),
+(c2)-[:RECOMMENDED]->(l1),
+(c3)-[:RECOMMENDED]->(l2)
+
+// a. Characteristics of Dell Inspiron
+MATCH (l:Laptop {name:'Dell Inspiron'})
+RETURN l;
+
+// b. Customers who bought DELL laptops
+MATCH (c:Customer)-[:BOUGHT]->(l:Laptop {company:'DELL'})
+RETURN c.name;
+
+// c. Customers who purchased on 26/01/2023
+MATCH (c:Customer)-[r:BOUGHT]->(l:Laptop)
+WHERE r.date='26/01/2023'
+RETURN c.name;
+
+// d. Most recommended laptop
+MATCH (c:Customer)-[:RECOMMENDED]->(l:Laptop)
+RETURN l.name,count(c) AS total
+ORDER BY total DESC LIMIT 1;
+
+
+
+
+<!DOCTYPE html>
+<html>
+
+<body>
+    <button onclick="start()">Start Download</button>
+    <br><br>
+    <progress id="bar" value="0" max="100"></progress>
+    <script>
+        function start() {
+            let n = 0;
+            let t = setInterval(function () {
+                n += 10;
+                let b = document.getElementById("bar");
+                b.value = n;
+                b.style.accentColor =
+                    Math.floor(n / 30) % 2 == 0 ? "green" : "red";
+                if (n >= 100) clearInterval(t);
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    body {
+      background-color: lightyellow;
+      font-family: Arial;
+    }
+
+    h2 {
+      color: blue;
+      font-size: 25px;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Student Registration</h2>
+  <form>
+    Name: <input type="text"><br><br>
+    Email: <input type="email"><br><br>
+    Phone: <input type="tel"><br><br>
+    Date: <input type="date"><br><br>
+    Address: <textarea></textarea><br><br>
+    <input type="submit">
+    <input type="reset">
+  </form>
+</body>
+
+</html>
+
+CREATE
+(d1:Department {name:'Physics'}),
+(d2:Department {name:'Geography'}),
+(d3:Department {name:'Mathematics'}),
+(d4:Department {name:'Computer'}),
+(c1:Course {name:'Mechanics'}),
+(c2:Course {name:'Geology'}),
+(c3:Course {name:'Java'}),
+(c4:Course {name:'Mathematics'}),
+(c5:Course {name:'Programming'}),
+(p1:Person {name:'Amit'}),
+(p2:Person {name:'Ravi'}),
+(p3:Person {name:'Sneha'})
+
+CREATE
+(d1)-[:CONDUCTS]->(c1),
+(d1)-[:CONDUCTS]->(c4),
+(d2)-[:CONDUCTS]->(c2),
+(d2)-[:CONDUCTS]->(c4),
+(d3)-[:CONDUCTS]->(c4),
+(d3)-[:CONDUCTS]->(c5),
+(d4)-[:CONDUCTS]->(c3),
+(d4)-[:CONDUCTS]->(c5),
+(p1)-[:RECOMMENDED]->(c2),
+(p2)-[:RECOMMENDED]->(c2),
+(p3)-[:RECOMMENDED]->(c3)
+
+// a. All departments
+MATCH (d:Department)
+RETURN d;
+
+// b. Courses provided by Physics
+MATCH (:Department {name:'Physics'})-[:CONDUCTS]->(c:Course)
+RETURN c.name;
+
+// c. Most recommended course in Geography
+MATCH (:Department {name:'Geography'})-[:CONDUCTS]->(c:Course)
+OPTIONAL MATCH (p:Person)-[:RECOMMENDED]->(c)
+RETURN c.name,count(p) AS total
+ORDER BY total DESC LIMIT 1;
+
+// d. Common courses in Mathematics and Computer
+MATCH (:Department {name:'Mathematics'})-[:CONDUCTS]->(c:Course),
+(:Department {name:'Computer'})-[:CONDUCTS]->(c)
+RETURN c.name;

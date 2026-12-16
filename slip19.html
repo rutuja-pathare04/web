@@ -1,0 +1,61 @@
+CREATE
+(p1:Plant {name:'Rose',type:'Flowering',qty:600}),
+(p2:Plant {name:'Jasmine',type:'Flowering',qty:700}),
+(p3:Plant {name:'Creeper',type:'Creepers',qty:550}),
+(p4:Plant {name:'Mango',type:'Fruit',qty:300}),
+(p5:Plant {name:'Tulsi',type:'Medicinal',qty:400}),
+(s1:Supplier {name:'Amit'}),
+(s2:Supplier {name:'Ravi'}),
+(s3:Supplier {name:'Neha'}),
+(c1:Customer {name:'Raj'}),
+(c2:Customer {name:'Sneha'})
+
+CREATE
+(s1)-[:SUPPLIES]->(p1),
+(s2)-[:SUPPLIES]->(p3),
+(s3)-[:SUPPLIES]->(p3),
+(c1)-[:PURCHASED {date:'15/12/2026'}]->(p1),
+(c2)-[:PURCHASED {date:'15/12/2026'}]->(p2),
+(c1)-[:RECOMMENDED]->(p1)
+
+// a. Types of plants
+MATCH (p:Plant)
+RETURN DISTINCT p.type;
+
+// b. Popular flowering plants
+MATCH (p:Plant {type:'Flowering'})
+RETURN p.name;
+
+// c. Plants sold with quantity > 500 in last 2 days
+MATCH (p:Plant)
+WHERE p.qty>500
+RETURN p.name;
+
+// d. Suppliers of Creepers in decreasing order
+MATCH (s:Supplier)-[:SUPPLIES]->(p:Plant {type:'Creepers'})
+RETURN s.name ORDER BY s.name DESC;
+
+
+<!DOCTYPE html>
+<html>
+
+<body>
+    <button onclick="start()">Start Download</button>
+    <br><br>
+    <progress id="bar" value="0" max="100"></progress>
+    <script>
+        function start() {
+            let n = 0;
+            let t = setInterval(function () {
+                n += 5;
+                document.getElementById("bar").value = n;
+                if (n >= 100) {
+                    clearInterval(t);
+                    alert("Download completed");
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

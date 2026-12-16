@@ -1,0 +1,67 @@
+CREATE
+(b1:Book {name:'Java',type:'Text'}),
+(b2:Book {name:'Python',type:'Text'}),
+(b3:Book {name:'Dictionary',type:'Reference'}),
+(b4:Book {name:'History',type:'Bibliography'}),
+(b5:Book {name:'Science',type:'Reference'}),
+(s1:Student {name:'Amit'}),
+(s2:Student {name:'Ravi'}),
+(s3:Student {name:'Sneha'}),
+(s4:Student {name:'Neha'}),
+(s5:Student {name:'Raj'})
+
+CREATE
+(s1)-[:BOUGHT]->(b1),
+(s1)-[:BOUGHT]->(b3),
+(s2)-[:BOUGHT]->(b2),
+(s3)-[:BOUGHT]->(b1),
+(s3)-[:BOUGHT]->(b5),
+(s4)-[:BOUGHT]->(b4),
+(s5)-[:BOUGHT]->(b2),
+(s1)-[:RECOMMENDED]->(b1),
+(s2)-[:RECOMMENDED]->(b1),
+(s3)-[:RECOMMENDED]->(b3)
+
+// a. Books of type Text
+MATCH (b:Book {type:'Text'})
+RETURN b.name;
+
+// b. Students who bought Text and Reference books
+MATCH (s:Student)-[:BOUGHT]->(b:Book)
+WITH s,collect(DISTINCT b.type) AS types
+WHERE 'Text' IN types AND 'Reference' IN types
+RETURN s.name;
+
+// c. Most recommended book type
+MATCH (s:Student)-[:RECOMMENDED]->(b:Book)
+RETURN b.type,count(s) AS total
+ORDER BY total DESC LIMIT 1;
+
+// d. Students who bought more than one type
+MATCH (s:Student)-[:BOUGHT]->(b:Book)
+WITH s,collect(DISTINCT b.type) AS types
+WHERE size(types)>1
+RETURN s.name;
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Calendar</title>
+</head>
+
+<body>
+    <h2>Calendar Form</h2>
+    <form>
+        Name: <input type="text"><br><br>
+        Email: <input type="email"><br><br>
+        Date: <input type="date"><br><br>
+        Month: <input type="month"><br><br>
+        Week: <input type="week"><br><br>
+        Time: <input type="time"><br><br>
+        <input type="submit">
+    </form>
+</body>
+
+</html>

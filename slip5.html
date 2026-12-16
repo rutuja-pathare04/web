@@ -1,0 +1,76 @@
+use ProjectDB
+
+db.project.insertMany([
+{name:"Website",type:"Web",duration:5,employee:"Mr. Patil"},
+{name:"App",type:"Mobile",duration:4,employee:"Mr. Shah"},
+{name:"Banking",type:"Web",duration:6,employee:"Mr. Patil"},
+{name:"AI",type:"AI",duration:2,employee:"Mr. Joshi"},
+{name:"Cloud",type:"Web",duration:8,employee:"Mr. Patil"}
+])
+
+db.employee.insertMany([
+{name:"Mr. Patil",project:"Website"},
+{name:"Mr. Shah",project:"App"},
+{name:"Mr. Joshi",project:"AI"},
+{name:"Mr. Kumar",project:"Cloud"},
+{name:"Mr. More",project:"Banking"}
+])
+
+// a. Projects of a particular type
+db.project.find({type:"Web"})
+
+// b. Projects with duration > 3 months
+db.project.find({duration:{$gt:3}})
+
+// c. Count employees working on a project
+db.employee.countDocuments({project:"Website"})
+
+// d. Projects on which Mr. Patil is working
+db.project.find({employee:"Mr. Patil"})
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        table,
+        th,
+        td {
+            border: 2px solid black;
+            border-radius: 8px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>List of Persons</h2>
+    <table>
+        <tr>
+            <th>Srno</th>
+            <th>Person Name</th>
+            <th>Age</th>
+            <th>Country</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Amit</td>
+            <td>22</td>
+            <td>India</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Ravi</td>
+            <td>23</td>
+            <td>India</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Sneha</td>
+            <td>21</td>
+            <td>India</td>
+        </tr>
+    </table>
+</body>
+
+</html>

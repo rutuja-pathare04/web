@@ -1,0 +1,60 @@
+use LoanDB
+
+db.customer.insertMany([
+{name:"Amit",city:"Pimpri",loan_amt:50000,address:"Pune"},
+{name:"Deepak",city:"Pimpri",loan_amt:150000,address:"Mumbai"},
+{name:"Ravi",city:"Nashik",loan_amt:80000,address:"Nashik"},
+{name:"Dinesh",city:"Pune",loan_amt:200000,address:"Pune"},
+{name:"Neha",city:"Pimpri",loan_amt:100000,address:"Pune"}
+])
+
+db.loan.insertMany([
+{type:"Home",amount:50000},
+{type:"Car",amount:150000},
+{type:"Personal",amount:80000},
+{type:"Education",amount:200000},
+{type:"Gold",amount:100000}
+])
+
+// a. Customers whose name starts with D
+db.customer.find({name:/^D/})
+
+// b. Names in descending order from Pimpri
+db.customer.find({city:"Pimpri"}).sort({name:-1})
+
+// c. Customer with maximum loan amount
+db.customer.find().sort({loan_amt:-1}).limit(1)
+
+// d. Update address of Mr. Patil with loan > 100000
+db.customer.updateOne(
+{name:"Mr. Patil",loan_amt:{$gt:100000}},
+{$set:{address:"Mumbai"}}
+)
+
+
+
+
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>Student Registration</h2>
+    <form>
+        Name: <input type="text"><br><br>
+        Search: <input type="search"><br><br>
+        Email: <input type="email"><br><br>
+        Date of Birth: <input type="date"><br><br>
+        Phone: <input type="tel"><br><br>
+        Gender:
+        <input type="radio" name="g">Male
+        <input type="radio" name="g">Female<br><br>
+        Course:
+        <select>
+            <option>BCA</option>
+            <option>MCA</option>
+        </select><br><br>
+        <input type="submit">
+    </form>
+</body>
+
+</html>

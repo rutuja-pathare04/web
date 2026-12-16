@@ -1,0 +1,58 @@
+use PropertyDB
+
+db.owner.insertMany([
+{name:"Mr.Patil", city:"Pune"},
+{name:"Mr.Shah", city:"Nashik"},
+{name:"Mr.Joshi", city:"Mumbai"},
+{name:"Mr.Kadam", city:"Nashik"},
+{name:"Mr.Gupta", city:"Delhi"}
+])
+
+db.property.insertMany([
+{area:"Nashik", rate:80000, owner:"Mr.Patil"},
+{area:"Pune", rate:150000, owner:"Mr.Shah"},
+{area:"Nashik", rate:90000, owner:"Mr.Joshi"},
+{area:"Mumbai", rate:200000, owner:"Mr.Kadam"},
+{area:"Pune", rate:70000, owner:"Mr.Gupta"}
+])
+
+// a. Area-wise property details
+db.property.find().sort({area:1})
+
+// b. Mr.Patil's property with minimum rate
+db.property.find({owner:"Mr.Patil"}).sort({rate:1}).limit(1)
+
+// c. Owner whose property is at Nashik
+db.property.find({area:"Nashik"})
+
+// d. Area of property whose rate is less than 100000
+db.property.find({rate:{$lt:100000}},{area:1,_id:0})
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        h1 {
+            font-size: 6pt;
+            color: red;
+        }
+
+        body {
+            background-color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Student Registration Form</h1>
+    <form>
+        Name: <input type="text"><br><br>
+        Email: <input type="email"><br><br>
+        Date: <input type="date"><br><br>
+        <input type="submit">
+    </form>
+</body>
+
+</html>

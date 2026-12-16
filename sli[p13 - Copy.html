@@ -1,0 +1,64 @@
+CREATE
+(s1:Student {name:'Amit'}),
+(s2:Student {name:'Ravi'}),
+(s3:Student {name:'Sneha'}),
+(s4:Student {name:'Neha'}),
+(s5:Student {name:'Raj'}),
+(sc1:Scholarship {name:'Post Matric',category:'OBC',income:200000}),
+(sc2:Scholarship {name:'Merit',category:'Open',income:300000}),
+(sc3:Scholarship {name:'Minority',category:'OBC',income:150000})
+
+CREATE
+(s1)-[:APPLIED {year:'2020-2021'}]->(sc1),
+(s2)-[:APPLIED {year:'2020-2021'}]->(sc1),
+(s3)-[:APPLIED {year:'2020-2021'}]->(sc2),
+(s4)-[:APPLIED {year:'2020-2021'}]->(sc3),
+(s5)-[:RECOMMENDED]->(sc1)
+
+// a. OBC scholarships
+MATCH (s:Scholarship {category:'OBC'})
+RETURN s.name;
+
+// b. Count students benefitted in 2020-2021
+MATCH (s:Student)-[r:APPLIED]->(sc:Scholarship {name:'Post Matric'})
+WHERE r.year='2020-2021'
+RETURN count(s);
+
+// c. Update income limit
+MATCH (s:Scholarship {name:'Post Matric'})
+SET s.income=250000;
+
+// d. Most popular scholarship
+MATCH (s:Student)-[:APPLIED|RECOMMENDED]->(sc:Scholarship)
+RETURN sc.name,count(s) AS popularity
+ORDER BY popularity DESC LIMIT 1;
+
+
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>Travel Booking Form</h2>
+    <form>
+        Name: <input type="text"><br><br>
+        Address: <textarea></textarea><br><br>
+        Contact: <input type="tel"><br><br>
+        Gender:
+        <input type="radio" name="g">Male
+        <input type="radio" name="g">Female<br><br>
+        Season:
+        <input type="checkbox">Summer
+        <input type="checkbox">Winter
+        <input type="checkbox">Rainy<br><br>
+        Location:
+        <select>
+            <option>Hill Station</option>
+            <option>Beach</option>
+            <option>Historical Place</option>
+        </select><br><br>
+        <input type="submit">
+        <input type="reset">
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+CREATE
+(v1:Vehicle {type:'Two Wheeler',name:'Bike',features:'Two seats'}),
+(v2:Vehicle {type:'Four Wheeler',name:'Car',features:'Four seats'}),
+(v3:Vehicle {type:'Four Wheeler',name:'SUV',features:'Large vehicle'}),
+(v4:Vehicle {type:'Two Wheeler',name:'Scooter',features:'Automatic'}),
+(c1:Customer {name:'Amit'}),
+(c2:Customer {name:'Ravi'}),
+(c3:Customer {name:'Sneha'}),
+(c4:Customer {name:'Neha'})
+
+CREATE
+(c1)-[:BOUGHT]->(v1),
+(c1)-[:BOUGHT]->(v2),
+(c2)-[:BOUGHT]->(v1),
+(c3)-[:BOUGHT]->(v3),
+(c4)-[:BOUGHT]->(v4),
+(c1)-[:RECOMMENDED]->(v2),
+(c2)-[:RECOMMENDED]->(v2),
+(c3)-[:RECOMMENDED]->(v3)
+
+// a. Characteristics of four-wheelers
+MATCH (v:Vehicle {type:'Four Wheeler'})
+RETURN v;
+
+// b. Customers who bought two-wheelers
+MATCH (c:Customer)-[:BOUGHT]->(v:Vehicle {type:'Two Wheeler'})
+RETURN DISTINCT c.name;
+
+// c. Customers who bought more than one vehicle type
+MATCH (c:Customer)-[:BOUGHT]->(v:Vehicle)
+WITH c,collect(DISTINCT v.type) AS types
+WHERE size(types)>1
+RETURN c.name;
+
+// d. Most recommended vehicle type
+MATCH (c:Customer)-[:RECOMMENDED]->(v:Vehicle)
+RETURN v.type,count(c) AS total
+ORDER BY total DESC LIMIT 1;
+
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        img {
+            width: 150px;
+            height: 120px;
+            margin: 10px;
+            transition: 1s;
+        }
+
+        img:hover {
+            transform: rotate(360deg);
+        }
+    </style>
+</head>
+
+<body>
+    <img src="car.jpg">
+    <img src="car.jpg">
+    <img src="car.jpg">
+    <img src="car.jpg">
+</body>
+
+</html>

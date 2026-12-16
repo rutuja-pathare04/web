@@ -1,0 +1,70 @@
+CREATE
+(a1:Author {name:'Amit'}),
+(a2:Author {name:'Ravi'}),
+(a3:Author {name:'Sneha'}),
+(b1:Book {name:'Comic1',type:'Comics'}),
+(b2:Book {name:'Story',type:'Story'}),
+(b3:Book {name:'Comic2',type:'Comics'}),
+(b4:Book {name:'Science',type:'Science'}),
+(p1:Publisher {name:'Sage'}),
+(p2:Publisher {name:'Navneet'}),
+(p3:Publisher {name:'NewAge'}),
+(r1:Reader {name:'Raj'}),
+(r2:Reader {name:'Neha'}),
+(r3:Reader {name:'Pooja'})
+
+CREATE
+(a1)-[:WROTE]->(b1),
+(a2)-[:WROTE]->(b2),
+(a3)-[:WROTE]->(b3),
+(a1)-[:WROTE]->(b4),
+(b1)-[:PUBLISHED_BY]->(p1),
+(b2)-[:PUBLISHED_BY]->(p2),
+(b3)-[:PUBLISHED_BY]->(p3),
+(b4)-[:PUBLISHED_BY]->(p1),
+(r1)-[:READ]->(b1),
+(r2)-[:READ]->(b1),
+(r3)-[:READ]->(b2),
+(r1)-[:RATED {rating:4}]->(b1),
+(r2)-[:RATED {rating:5}]->(b1)
+
+// a. Authors who wrote Comics
+MATCH (a:Author)-[:WROTE]->(b:Book {type:'Comics'})
+RETURN a.name;
+
+// b. Count readers of a Sage-published book
+MATCH (r:Reader)-[:READ]->(b:Book)-[:PUBLISHED_BY]->(:Publisher {name:'Sage'})
+RETURN count(DISTINCT r);
+
+// c. Publishers whose name starts with N
+MATCH (p:Publisher)
+WHERE p.name STARTS WITH 'N'
+RETURN p.name;
+
+// d. People who rated a book >= 3
+MATCH (r:Reader)-[x:RATED]->(b:Book {name:'Comic1'})
+WHERE x.rating>=3
+RETURN r.name;
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .box {
+            width: 200px;
+            height: 100px;
+            padding: 20px;
+            border: 5px solid blue;
+            margin: 30px;
+            background-color: lightyellow;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">CSS Box Model</div>
+</body>
+
+</html>

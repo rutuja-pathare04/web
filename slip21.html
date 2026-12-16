@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 150px);
+            gap: 10px;
+        }
+
+        img {
+            width: 150px;
+            height: 120px;
+            transition: 1s;
+        }
+
+        img:hover {
+            transform: rotate(15deg);
+        }
+
+        img:nth-child(even):hover {
+            transform: rotate(-15deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="image.jpg">
+        <img src="image.jpg">
+        <img src="image.jpg">
+        <img src="image.jpg">
+    </div>
+</body>
+
+</html>
+
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        h1 {
+            color: blue;
+            text-shadow: 3px 3px 5px gray;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Welcome to My Website</h1>
+</body>
+
+</html>

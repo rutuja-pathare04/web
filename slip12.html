@@ -1,0 +1,60 @@
+use CompetitionDB
+
+db.competition.insertMany([
+{name:"Programming"},
+{name:"E-Rangoli"},
+{name:"Dance"},
+{name:"Singing"},
+{name:"Drawing"}
+])
+
+db.student.insertMany([
+{name:"Amit",class:"FY",competition:"E-Rangoli",rank:1},
+{name:"Ravi",class:"FY",competition:"E-Rangoli",rank:2},
+{name:"Sneha",class:"SY",competition:"Programming",rank:1},
+{name:"Neha",class:"FY",competition:"Programming",rank:2},
+{name:"Raj",class:"TY",competition:"Dance",rank:1},
+{name:"Pooja",class:"SY",competition:"Singing",rank:1},
+{name:"Kiran",class:"FY",competition:"Drawing",rank:1}
+])
+
+// a. Average students in each competition
+db.student.aggregate([
+{$group:{_id:"$competition",avg:{$avg:1}}}
+])
+
+// b. Number of students in Programming
+db.student.countDocuments({competition:"Programming"})
+
+// c. First three winners of each competition
+db.student.find().sort({competition:1,rank:1})
+
+// d. FY students in E-Rangoli
+db.student.find({class:"FY",competition:"E-Rangoli"})
+
+
+<!DOCTYPE html>
+<html>
+
+<body>
+    <header>
+        <h1>My Website</h1>
+    </header>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+    <section>
+        <h2>Welcome</h2>
+        <p>This is my website.</p>
+    </section>
+    <aside>
+        <p>Latest News</p>
+    </aside>
+    <footer>
+        <p>Copyright 2026</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+use BankDB
+
+db.customer.insertMany([
+{name:"Sam",branch:"Pune"},
+{name:"Raj",branch:"Mumbai"},
+{name:"Sachin",branch:"Pune"},
+{name:"Amit",branch:"Nashik"},
+{name:"Sneha",branch:"Mumbai"}
+])
+
+db.account.insertMany([
+{customer:"Sam",acctype:"Saving",date:"1/1/2020",branch:"Pune"},
+{customer:"Raj",acctype:"Loan",date:"2/1/2020",branch:"Mumbai"},
+{customer:"Sachin",acctype:"Saving",date:"1/1/2020",branch:"Pune"},
+{customer:"Amit",acctype:"Loan",date:"3/1/2020",branch:"Nashik"},
+{customer:"Sneha",acctype:"Saving",date:"4/1/2020",branch:"Mumbai"}
+])
+
+// a. First name starts with S
+db.customer.find({name:/^S/})
+
+// b. Accounts opened on 1/1/2020 in Pune
+db.account.find({date:"1/1/2020",branch:"Pune"})
+
+// c. Saving account customers
+db.account.find({acctype:"Saving"})
+
+// d. Count loan account holders of a branch
+db.account.countDocuments({acctype:"Loan",branch:"Mumbai"})
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        h1 {
+            font-size: 50px;
+            color: blue;
+        }
+
+        h1:hover {
+            text-shadow: 3px 3px 2px gray,
+                6px 6px 2px black;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Welcome</h1>
+</body>
+
+</html>

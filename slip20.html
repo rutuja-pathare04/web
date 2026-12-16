@@ -1,0 +1,76 @@
+CREATE
+(m1:Medicine {name:'Dr Reddy'}),
+(m2:Medicine {name:'Cipla'}),
+(m3:Medicine {name:'SunPharma'}),
+(s1:State {name:'Rajasthan'}),
+(s2:State {name:'Gujarat'}),
+(s3:State {name:'Maharashtra'}),
+(p1:Product {type:'Tablet'}),
+(p2:Product {type:'Syrup'}),
+(p3:Product {type:'Powder'})
+
+CREATE
+(m1)-[:USED_IN {percent:95}]->(s1),
+(m2)-[:USED_IN {percent:92}]->(s2),
+(m3)-[:USED_IN {percent:70}]->(s3),
+(m1)-[:MANUFACTURES]->(p1),
+(m2)-[:MANUFACTURES]->(p2),
+(m3)-[:MANUFACTURES]->(p3),
+(m1)-[:MANUFACTURES]->(p3)
+
+// a. All medicine names
+MATCH (m:Medicine)
+RETURN m.name;
+
+// b. Highly used medicines in Rajasthan (>=90%)
+MATCH (m:Medicine)-[r:USED_IN]->(:State {name:'Rajasthan'})
+WHERE r.percent>=90
+RETURN m.name;
+
+// c. Highly used tablet in Gujarat
+MATCH (m:Medicine)-[r:USED_IN]->(:State {name:'Gujarat'}),
+(m)-[:MANUFACTURES]->(:Product {type:'Tablet'})
+WHERE r.percent>=90
+RETURN m.name;
+
+// d. Medicines manufacturing Powder
+MATCH (m:Medicine)-[:MANUFACTURES]->(:Product {type:'Powder'})
+RETURN m.name;
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background: lightyellow;
+        }
+
+        h2 {
+            color: blue;
+        }
+
+        .required {
+            background: lightpink;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Student Registration</h2>
+    <form>
+        Name: <input class="required" type="text" required><br>
+        Email: <input class="required" type="email" required><br>
+        Phone: <input type="tel"><br>
+        Date: <input type="date"><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+
+</html>

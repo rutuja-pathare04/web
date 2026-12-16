@@ -1,0 +1,65 @@
+use ShoppingDB
+
+db.brand.insertMany([
+{name:"Samsung",rating:4},
+{name:"Apple",rating:5},
+{name:"HP",rating:3},
+{name:"Dell",rating:4},
+{name:"Sony",rating:4}
+])
+
+db.product.insertMany([
+{name:"Mobile",brand:"Samsung",warranty:"1 year",rating:4},
+{name:"Laptop",brand:"Apple",warranty:"2 years",rating:5},
+{name:"Printer",brand:"HP",warranty:"1 year",rating:3},
+{name:"Laptop",brand:"Dell",warranty:"1 year",rating:4},
+{name:"TV",brand:"Sony",warranty:"2 years",rating:4}
+])
+
+db.customer.insertMany([
+{name:"Amit",city:"Pune",date:"15/08/2023",billamt:60000},
+{name:"Ravi",city:"Mumbai",date:"10/08/2023",billamt:30000},
+{name:"Sneha",city:"Pune",date:"15/08/2023",billamt:70000},
+{name:"Neha",city:"Nashik",date:"12/08/2023",billamt:20000},
+{name:"Raj",city:"Pune",date:"15/08/2023",billamt:55000}
+])
+
+// a. Products with one-year warranty
+db.product.find({warranty:"1 year"})
+
+// b. Customers who purchased on 15/08/2023
+db.customer.find({date:"15/08/2023"})
+
+// c. Products and brands with highest rating
+db.product.find().sort({rating:-1})
+
+// d. Customers in Pune with bill > 50000
+db.customer.find({city:"Pune",billamt:{$gt:50000}})
+
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .box {
+            width: 100px;
+            height: 100px;
+            background: blue;
+            transition: width 2s, background 2s;
+            transition-delay: 1s;
+        }
+
+        .box:hover {
+            width: 300px;
+            background: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box"></div>
+</body>
+
+</html>

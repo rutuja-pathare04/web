@@ -1,0 +1,61 @@
+use PolicyDB
+
+db.policy.insertMany([
+{name:"Komal Jeevan",type:"Monthly",premium:1000},
+{name:"Life Secure",type:"Half Yearly",premium:5000},
+{name:"Health Plus",type:"Monthly",premium:1500},
+{name:"Future Plan",type:"Yearly",premium:8000},
+{name:"Child Plan",type:"Half Yearly",premium:4000}
+])
+
+db.customer.insertMany([
+{name:"Amit",policy:"Komal Jeevan"},
+{name:"Ravi",policy:"Life Secure"},
+{name:"Sneha",policy:"Komal Jeevan"},
+{name:"Neha",policy:"Health Plus"},
+{name:"Raj",policy:"Future Plan"}
+])
+
+// a. Customers with Komal Jeevan policy
+db.customer.find({policy:"Komal Jeevan"})
+
+// b. Average premium
+db.policy.aggregate([{$group:{_id:null,avg:{$avg:"$premium"}}}])
+
+// c. Increase monthly premium by 5%
+db.policy.updateMany({type:"Monthly"},{$mul:{premium:1.05}})
+
+// d. Count half-yearly customers
+db.customer.countDocuments({policy:"Life Secure"})
+
+
+
+
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h1>My Website</h1>
+    <img src="logo.png" width="100">
+    <p>Welcome to my website.</p>
+    <a href="https://www.google.com">Google</a>
+    <h3>Menu</h3>
+    <a href="#about">About</a>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+        </tr>
+        <tr>
+            <td>Amit</td>
+            <td>Pune</td>
+        </tr>
+        <tr>
+            <td>Ravi</td>
+            <td>Nashik</td>
+        </tr>
+    </table>
+    <img src="photo.jpg" width="200">
+</body>
+
+</html>

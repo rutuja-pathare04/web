@@ -1,0 +1,66 @@
+use MovieDB
+
+db.actor.insertMany([
+{name:"Akshay"}, {name:"Shahrukh"},
+{name:"Salman"}, {name:"Aamir"}, {name:"Ajay"}
+])
+
+db.producer.insertMany([
+{name:"Karan"}, {name:"Yash"},
+{name:"Rohit"}, {name:"Raj"}, {name:"Sajid"}
+])
+
+db.movie.insertMany([
+{name:"Film1",budget:1000000,year:2023,actors:["Akshay","Salman"],producers:["Karan","Raj"]},
+{name:"Film2",budget:2000000,year:2023,actors:["Akshay","Shahrukh"],producers:["Yash"]},
+{name:"Film3",budget:1500000,year:2022,actors:["Aamir","Ajay"],producers:["Rohit","Sajid"]},
+{name:"Film4",budget:3000000,year:2023,actors:["Salman"],producers:["Karan"]},
+{name:"Film5",budget:2500000,year:2022,actors:["Akshay","Ajay"],producers:["Raj","Sajid"]}
+])
+
+// a. Movie with highest budget
+db.movie.find().sort({budget:-1}).limit(1)
+
+// b. Producers with more than one movie in a year
+db.movie.aggregate([
+{$unwind:"$producers"},
+{$group:{_id:{producer:"$producers",year:"$year"},count:{$sum:1}}},
+{$match:{count:{$gt:1}}}
+])
+
+// c. Actors who acted with Akshay
+db.movie.find({actors:"Akshay"},{actors:1,_id:0})
+
+// d. Movies produced by more than one producer
+db.movie.find({$expr:{$gt:[{$size:"$producers"},1]}})
+
+
+
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>Customer Registration</h2>
+    <form>
+        Name: <input type="text"><br><br>
+        Contact: <input type="tel"><br><br>
+        Gender:
+        <input type="radio" name="g">Male
+        <input type="radio" name="g">Female<br><br>
+        Preferred Days:
+        <input type="checkbox">Monday
+        <input type="checkbox">Sunday<br><br>
+        Favorite Item:
+        <select>
+            <option>Clothes</option>
+            <option>Grocery</option>
+            <option>Electronics</option>
+        </select><br><br>
+        Suggestions:<br>
+        <textarea></textarea><br><br>
+        <input type="submit">
+        <input type="reset">
+    </form>
+</body>
+
+</html>

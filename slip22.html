@@ -1,0 +1,80 @@
+CREATE
+(c1:Car {model:'Honda City',type:'Sedan'}),
+(c2:Car {model:'Skoda',type:'Sedan'}),
+(c3:Car {model:'Creta',type:'SUV'}),
+(c4:Car {model:'Swift',type:'Hatchback'}),
+(c5:Car {model:'Ertiga',type:'MPV'}),
+(s1:Staff {name:'Mr. Narayan'}),
+(s2:Staff {name:'Mr. Patil'}),
+(u1:Customer {name:'Amit'}),
+(u2:Customer {name:'Ravi'}),
+(u3:Customer {name:'Sneha'}),
+(u4:Customer {name:'Neha'})
+
+CREATE
+(s1)-[:HANDLES]->(c1),
+(s1)-[:HANDLES]->(c2),
+(s2)-[:HANDLES]->(c3),
+(s2)-[:HANDLES]->(c4),
+(u1)-[:ENQUIRED]->(c1),
+(u2)-[:ENQUIRED]->(c2),
+(u3)-[:ENQUIRED]->(c3),
+(u1)-[:PURCHASED]->(c1),
+(u4)-[:PURCHASED]->(c3)
+
+// a. Types of cars
+MATCH (c:Car)
+RETURN c.type;
+
+// b. Sections handled by Mr. Narayan
+MATCH (:Staff {name:'Mr. Narayan'})-[:HANDLES]->(c:Car)
+RETURN c.model;
+
+// c. Customers who only enquired, not purchased
+MATCH (u:Customer)-[:ENQUIRED]->(c:Car)
+WHERE NOT (u)-[:PURCHASED]->(:Car)
+RETURN DISTINCT u.name;
+
+// d. Highest sale car model
+MATCH (:Customer)-[:PURCHASED]->(c:Car)
+RETURN c.model,count(*) AS sales
+ORDER BY sales DESC LIMIT 1;
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: repeat(2, 150px);
+            gap: 10px;
+        }
+
+        img {
+            width: 150px;
+            height: 120px;
+            transition: 1s;
+        }
+
+        img:hover {
+            transform: rotate(15deg);
+        }
+
+        img:nth-child(even):hover {
+            transform: rotate(-15deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="image.jpg">
+        <img src="image.jpg">
+        <img src="image.jpg">
+        <img src="image.jpg">
+    </div>
+</body>
+
+</html>

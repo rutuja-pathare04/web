@@ -1,0 +1,66 @@
+CREATE
+(d1:Doctor {name:'Amit',speciality:'Orthopedic',area:'Pune'}),
+(d2:Doctor {name:'Ravi',speciality:'Pediatric',area:'Seren Medows'}),
+(d3:Doctor {name:'Sneha',speciality:'Pediatric',area:'Seren Medows'}),
+(d4:Doctor {name:'Raj',speciality:'ENT',area:'Pune'}),
+(d5:Doctor {name:'Neha',speciality:'Heart',area:'Pune'}),
+(h1:Hospital {name:'City Hospital'}),
+(h2:Hospital {name:'Life Hospital'}),
+(h3:Hospital {name:'Care Hospital'}),
+(p1:Person {name:'Kiran'}),
+(p2:Person {name:'Pooja'})
+
+CREATE
+(d1)-[:VISITS]->(h1),
+(d1)-[:VISITS]->(h2),
+(d1)-[:VISITS]->(h3),
+(d2)-[:VISITS]->(h1),
+(d3)-[:VISITS]->(h2),
+(p1)-[:RECOMMENDED]->(d2),
+(p2)-[:RECOMMENDED]->(d2),
+(p1)-[:RECOMMENDED]->(d3)
+
+// a. Orthopedic doctors in Pune
+MATCH (d:Doctor {speciality:'Orthopedic',area:'Pune'})
+RETURN d.name;
+
+// b. Doctors with a specialization
+MATCH (d:Doctor {speciality:'Pediatric'})
+RETURN d.name;
+
+// c. Most recommended Pediatrics in Seren Medows
+MATCH (p:Person)-[:RECOMMENDED]->(d:Doctor {speciality:'Pediatric',area:'Seren Medows'})
+RETURN d.name,count(p) AS recommendations
+ORDER BY recommendations DESC LIMIT 1;
+
+// d. Doctors visiting more than 2 hospitals
+MATCH (d:Doctor)-[:VISITS]->(h:Hospital)
+WITH d,count(h) AS total
+WHERE total>2
+RETURN d.name;
+
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        img {
+            display: block;
+            margin: auto;
+            width: 200px;
+            transition: 1s;
+        }
+
+        img:hover {
+            transform: translate(20px, 20px) rotate(30deg) scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+    <img src="image.jpg">
+</body>
+
+</html>
